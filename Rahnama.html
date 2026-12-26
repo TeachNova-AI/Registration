@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>راهنمای جامع جشنواره نوجوان خوارزمی | محور برنامه‌نویسی و هوش مصنوعی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e8;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Semantic */
+      --positive: #248a3d;
+      --positive-container: #eaf6ed;
+      --warning: #bf4800;
+      --purple-container: #f4ecf8;
+
+      /* Focus */
+      --focus: #006bd6;
+
+      /* Fonts (Persian first, clean geometric sans & mono) */
+      --font-headline: 'Vazirmatn', 'Inter Tight', sans-serif;
+      --font-body: 'Vazirmatn', 'Inter', sans-serif;
+      --font-label: 'Vazirmatn', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Vazirmatn', monospace;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: 0;
+      --figure-tracking: -0.02em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --nav-pill-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+      --chevron: " \2039";
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.65rem);
+      --headline-size: clamp(1.625rem, 1.15rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Container & Bands */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+      scroll-margin-top: var(--space-md);
+    }
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+
+    /* Header (static top workshop navigation bar) */
+    .workshop-header {
+      background: var(--background);
+      padding-block: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .slide-quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .quick-nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      background: transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .quick-nav-link:hover,
+    .quick-nav-link.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Centered Headline Stack (Showroom Treatment #1) */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-md) var(--space-xl);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .headline-stack h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: var(--headline-tracking);
+    }
+    .headline-stack h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.24;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: var(--headline-tracking);
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) auto 0;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    /* Buttons & Links (Showroom Treatment #3) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-sm);
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color var(--dur-short) var(--ease-out);
+    }
+    .link-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Borderless Rounded Tiles & Hover Cards (Showroom Treatment #2 & #4) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 0;
+      min-width: 0;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .band.alt .tile {
+      background: var(--background);
+    }
+    .tile.interactive-card {
+      cursor: pointer;
+      position: relative;
+    }
+    .tile.interactive-card:hover,
+    .tile.interactive-card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .tile.interactive-card.is-selected {
+      box-shadow: 0 0 0 2px var(--primary), var(--tile-shadow-hover);
+    }
+
+    /* Key-figure tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md);
+    }
+    .tile.figure:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .tile.figure .label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .tile.figure .value {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .tile.figure .caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Chips & Badges */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .chip.neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .chip.accent-orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .chip.accent-green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .chip.accent-purple {
+      background: var(--purple-container);
+      color: var(--data-4);
+    }
+
+    /* Slide 2: Asymmetric Bento for Core Rules & AI Transparency */
+    .rules-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .rules-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .rule-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-lg);
+    }
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-badge.orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .icon-badge.green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .icon-badge.purple {
+      background: var(--purple-container);
+      color: var(--data-4);
+    }
+    .rule-card h3, .tile h3 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .rule-card p, .tile p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+
+    .ai-spotlight-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding: var(--space-xl);
+    }
+    .ai-quote-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-md);
+      font-weight: 500;
+      line-height: 1.7;
+    }
+    .ai-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .ai-mini-table th {
+      text-align: right;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .ai-mini-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .ai-mini-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Slide 3: 5 Sub-Axes Bento Grid & Interactive Blueprint Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .band.alt .seg-btn {
+      background: var(--surface-container);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .axes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .axis-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .axis-card-wrapper {
+      container-type: inline-size;
+    }
+    .axis-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .axis-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .axis-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .axis-points {
+      margin: 0;
+      padding-right: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .axis-points li strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .axis-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .axis-select-hint {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Sub-Axis Spotlight Panel */
+    .spotlight-panel {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl);
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .spotlight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .detail-list {
+      margin: 0;
+      padding-right: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .detail-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+    }
+    .band:not(.alt) .detail-box {
+      background: var(--background);
+    }
+    .band.alt .detail-box {
+      background: var(--surface-container-low);
+    }
+
+    /* Slide 4: 5-Step Product Implementation Stepper */
+    .roadmap-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .step-card {
+      text-align: right;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+    .step-card.is-selected .step-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-detail-tile {
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Slide 5: Deliverables Table & Interactive Pre-Submission Checklist */
+    .table-wrap {
+      overflow-x: auto;
+      padding: var(--space-lg);
+    }
+    .showroom-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    .showroom-table th {
+      text-align: right;
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .showroom-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .showroom-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+    .checklist-items {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .band.alt .check-row {
+      background: var(--surface-container-low);
+    }
+    .check-row:hover {
+      background: var(--surface-container);
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      overflow: hidden;
+      margin-block: var(--space-md);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .progress-fill.complete {
+      background: var(--positive);
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .form-field label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .select-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary-container);
+    }
+
+    /* Slide 6: Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .chart-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+    }
+    .defense-callout {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    /* Slide 7: 4-Stage Execution Pipeline & School Roles */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .stage-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    /* Slide 8: Interactive Workshop Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .quiz-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .quiz-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .quiz-btn.selected-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .quiz-btn.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-feedback.err {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .workshop-footer {
+      background: var(--surface-container-low);
+      padding-block: var(--space-2xl) var(--space-3xl);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .footer-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .footer-credit h3 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .footer-credit p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .footer-sources {
+      margin-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* Floating Presentation Slide Controller (Bottom Pill) */
+    .presenter-pill {
+      position: fixed;
+      bottom: var(--space-md);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--tertiary);
+      color: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      box-shadow: var(--nav-pill-shadow);
+      max-width: calc(100vw - 2rem);
+    }
+    .presenter-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding-inline: var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: transparent;
+      color: var(--background);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .presenter-btn:hover {
+      background: var(--on-surface-variant);
+    }
+    .presenter-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .presenter-status {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding-inline: var(--space-sm);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @container (max-width: 360px) {
+      .axis-header { flex-direction: column; }
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roadmap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rules-bento,
+      .spotlight-grid,
+      .step-detail-tile,
+      .checklist-grid,
+      .charts-grid,
+      .roles-grid,
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-sm); }
+      .container { padding-inline: var(--space-md); }
+      .band { padding-block: var(--space-xl); }
+      .kpi-grid,
+      .roadmap-steps,
+      .stages-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide-quick-nav { display: none; }
+      .presenter-status { max-width: 140px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  
+  /* =========================================================
+     VISUAL REFRESH — presentation layer only
+     Content, slide structure, data, and interaction logic remain intact.
+     ========================================================= */
+  :root {
+    --background: #f5f7fc;
+    --surface-container-low: #edf2fb;
+    --surface-container: #e4eaf5;
+    --surface-container-high: #d7e1f0;
+    --on-surface: #14213d;
+    --on-surface-variant: #586780;
+    --outline: #cbd6e7;
+    --outline-variant: #e2e9f3;
+    --primary: #3659d9;
+    --on-primary-container: #2947b8;
+    --primary-container: #e6ebff;
+    --secondary: #e07838;
+    --secondary-container: #fff0e5;
+    --tertiary: #14213d;
+    --data-1: #4968e8;
+    --data-2: #ed8a45;
+    --data-3: #24a58a;
+    --data-4: #9364d8;
+    --positive: #16866d;
+    --positive-container: #e2f6ef;
+    --purple-container: #f0eaff;
+    --tile-shadow-hover: 0 18px 42px rgba(34, 57, 112, .13);
+    --nav-pill-shadow: 0 12px 30px rgba(28, 48, 100, .18);
+  }
+
+  html {
+    scroll-padding-top: 105px;
+    scrollbar-color: #aab8d2 #eef2f8;
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 8% 2%, rgba(90, 119, 235, .10), transparent 30rem),
+      radial-gradient(ellipse at 96% 18%, rgba(49, 174, 151, .08), transparent 28rem),
+      var(--background);
+  }
+  ::selection { background: rgba(73, 104, 232, .20); color: var(--on-surface); }
+
+  .workshop-header {
+    position: sticky !important;
+    top: 0;
+    z-index: 50;
+    padding-block: .7rem;
+    background: rgba(249, 251, 255, .86);
+    border-bottom: 1px solid rgba(203, 214, 231, .8);
+    box-shadow: 0 8px 26px rgba(30, 48, 91, .055);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .brand-mark { letter-spacing: -.02em; }
+  .brand-dot {
+    width: 13px; height: 13px;
+    box-shadow: 0 0 0 5px rgba(54, 89, 217, .12), 0 0 18px rgba(54, 89, 217, .35);
+  }
+  .quick-nav-link {
+    border: 1px solid transparent;
+    transition: all .22s ease;
+  }
+  .quick-nav-link:hover,
+  .quick-nav-link.active {
+    color: var(--primary);
+    background: #e9eeff;
+    border-color: #d8e0ff;
+    box-shadow: 0 4px 12px rgba(54, 89, 217, .08);
+  }
+
+  .band {
+    position: relative;
+    padding-block: clamp(3.2rem, 6vw, 5.4rem);
+    background: transparent;
+  }
+  .band.alt {
+    background: linear-gradient(180deg, rgba(233, 239, 250, .72), rgba(244, 247, 252, .38));
+    border-block: 1px solid rgba(220, 229, 242, .75);
+  }
+  .container { max-width: 1240px; }
+  .page-grid { max-width: 1240px; gap: 1.35rem; }
+
+  .headline-stack {
+    position: relative;
+    padding: clamp(1.7rem, 4vw, 3.2rem) 0 clamp(2rem, 4vw, 3.4rem);
+  }
+  .headline-stack::before {
+    content: "";
+    display: block;
+    width: 76px; height: 5px;
+    margin: 0 auto 1.35rem;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #24a58a, #4968e8, #9364d8);
+  }
+  .eyebrow {
+    padding: .38rem .9rem;
+    border: 1px solid #f3d9c7;
+    border-radius: 999px;
+    background: rgba(255, 240, 229, .78);
+    color: #b95d26;
+  }
+  .headline-stack h1 {
+    color: #17264a;
+    text-wrap: balance;
+    text-shadow: 0 3px 24px rgba(54, 89, 217, .08);
+  }
+  .headline-stack h2 { color: #1b2b50; text-wrap: balance; }
+  .headline-stack .lede { max-width: 66ch; color: #5c6b84; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #4968e8, #314fc5);
+    box-shadow: 0 9px 22px rgba(54, 89, 217, .22);
+    font-weight: 700;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #3f5ed9, #263fae);
+    box-shadow: 0 13px 28px rgba(54, 89, 217, .28);
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    background: #fff;
+    border: 1px solid #dce4f1;
+    color: #344563;
+    font-weight: 600;
+  }
+  .btn-secondary:hover { background: #f0f4fc; border-color: #c6d3e8; }
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(216, 226, 241, .92);
+    border-radius: 1.35rem;
+    box-shadow: 0 7px 22px rgba(35, 54, 99, .045);
+    transition: transform .26s cubic-bezier(.2,.8,.2,1), box-shadow .26s ease, border-color .26s ease;
+  }
+  .band.alt .tile { background: rgba(255, 255, 255, .9); }
+  .tile.interactive-card:hover,
+  .tile.interactive-card:focus-within {
+    border-color: #bdcaff;
+    box-shadow: 0 18px 42px rgba(34, 57, 112, .13);
+    transform: translateY(-5px);
+  }
+  .tile.interactive-card.is-selected {
+    border-color: #7890f2;
+    box-shadow: 0 0 0 2px rgba(73, 104, 232, .20), 0 14px 32px rgba(54, 89, 217, .12);
+    background: linear-gradient(145deg, #fff, #f5f7ff);
+  }
+  .tile.figure {
+    background: linear-gradient(155deg, #fff, #f3f6ff);
+    border-color: #dfe6f5;
+  }
+  .tile.figure .value {
+    color: #3659d9;
+    text-shadow: 0 5px 20px rgba(54, 89, 217, .12);
+  }
+  .tile.figure:nth-child(2) .value { color: #d87536; }
+  .tile.figure:nth-child(3) .value { color: #16866d; }
+  .tile.figure:nth-child(4) .value { color: #8758c7; }
+
+  .chip {
+    border: 1px solid rgba(73, 104, 232, .10);
+    letter-spacing: -.01em;
+  }
+  .chip.neutral { border-color: #dfe6f0; }
+  .chip.accent-orange { border-color: #f5ddca; }
+  .chip.accent-green { border-color: #ccecdf; }
+  .chip.accent-purple { border-color: #e3d8f6; }
+
+  .icon-badge {
+    border: 1px solid rgba(73, 104, 232, .13);
+    box-shadow: 0 7px 18px rgba(54, 89, 217, .09);
+  }
+  .rule-card, .ai-spotlight-tile, .spotlight-panel, .defense-callout, .footer-card {
+    border-radius: 1.4rem;
+    box-shadow: 0 9px 26px rgba(35, 54, 99, .055);
+  }
+  .spotlight-panel {
+    border: 1px solid #dce5f4;
+    background: linear-gradient(135deg, #f5f7ff, #eef8f7);
+  }
+  .ai-quote-box {
+    border-radius: 1rem;
+    border-inline-start: 4px solid #e58a4d;
+    background: #fff7f0;
+  }
+  .filter-bar {
+    padding: .65rem;
+    border: 1px solid #dfe6f2;
+    border-radius: 999px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 6px 20px rgba(35,54,99,.045);
+  }
+  .seg-btn {
+    border-radius: 999px;
+    transition: all .2s ease;
+  }
+  .seg-btn.active {
+    background: linear-gradient(135deg, #4968e8, #3653ce);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(54, 89, 217, .2);
+  }
+
+  .axis-card-wrapper { height: 100%; }
+  .axis-card {
+    border: 1px solid #dfe6f2;
+    border-radius: 1.35rem;
+    background: linear-gradient(150deg, #fff, #f7f9fe);
+  }
+  .axis-card.is-selected {
+    border-color: #8498ef;
+    box-shadow: 0 0 0 2px rgba(73,104,232,.16), 0 14px 28px rgba(54,89,217,.10);
+  }
+  .axis-header { gap: .85rem; }
+  .axis-title-row h3 { color: #1d2e55; }
+  .axis-footer { border-top: 1px solid #e8edf5; }
+
+  .step-card {
+    border: 1px solid #dfe6f2;
+    border-radius: 1.2rem;
+    background: #fff;
+    transition: .22s ease;
+  }
+  .step-card:hover, .step-card.is-selected {
+    border-color: #9aabf2;
+    box-shadow: 0 10px 24px rgba(54,89,217,.10);
+    transform: translateY(-3px);
+  }
+  .step-num {
+    background: linear-gradient(145deg, #e9edff, #f1eaff);
+    color: #3e59c8;
+    box-shadow: inset 0 0 0 1px rgba(73,104,232,.08);
+  }
+  .step-detail-tile {
+    border: 1px solid #dce5f2;
+    border-radius: 1.35rem;
+    background: linear-gradient(140deg, #f7f9ff, #f1faf8);
+  }
+
+  .showroom-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid #dce5f1;
+    border-radius: 1.15rem;
+    background: #fff;
+  }
+  .showroom-table thead th {
+    background: #edf2ff;
+    color: #263d88;
+    font-weight: 800;
+  }
+  .showroom-table tbody tr:nth-child(even) { background: #f8faff; }
+  .showroom-table td, .showroom-table th { border-color: #e8edf5; }
+
+  .progress-track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e5ebf5;
+    box-shadow: inset 0 1px 3px rgba(30,48,91,.08);
+  }
+  .progress-fill {
+    border-radius: 999px;
+    background: linear-gradient(90deg, #24a58a, #4968e8);
+    box-shadow: 0 2px 8px rgba(54,89,217,.2);
+    transition: width .35s ease;
+  }
+  .check-row {
+    border: 1px solid #e2e9f3;
+    border-radius: .9rem;
+    background: #fff;
+    transition: .18s ease;
+  }
+  .check-row:hover {
+    border-color: #aab9f3;
+    background: #f7f8ff;
+    transform: translateX(-2px);
+  }
+  .check-row input { accent-color: #3659d9; }
+
+  .chart-tile {
+    border: 1px solid #dfe6f2;
+    border-radius: 1.35rem;
+    background: #fff;
+  }
+  .chart-box { border-radius: 1rem; background: #fbfcff; }
+  .stage-tile {
+    border: 1px solid #dfe6f2;
+    border-radius: 1.2rem;
+    background: linear-gradient(145deg, #fff, #f5f8ff);
+  }
+  .quiz-card { border-radius: 1.35rem; }
+  .quiz-btn {
+    border: 1px solid #dce4f1;
+    border-radius: .9rem;
+    background: #f8faff;
+    transition: .2s ease;
+  }
+  .quiz-btn:hover {
+    border-color: #91a4f0;
+    background: #eef2ff;
+    transform: translateY(-2px);
+  }
+  .quiz-btn.selected-correct {
+    border-color: #7bc8ad;
+    background: #e5f7ef;
+  }
+  .quiz-btn.selected-wrong {
+    border-color: #edaa87;
+    background: #fff0e8;
+  }
+  .quiz-feedback {
+    border-radius: .9rem;
+    padding: .8rem 1rem;
+  }
+
+  .workshop-footer {
+    background: linear-gradient(135deg, #17264a, #263c72);
+    color: #f5f7ff;
+  }
+  .workshop-footer .footer-card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #f5f7ff;
+  }
+  .workshop-footer .footer-card p,
+  .workshop-footer .footer-credit,
+  .workshop-footer .footer-sources { color: #d5def3; }
+
+  .slide-controls, .presenter-pill {
+    border: 1px solid #dce5f2;
+    border-radius: 999px;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 7px 22px rgba(35,54,99,.08);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  :focus-visible {
+    outline: 3px solid rgba(73,104,232,.55);
+    outline-offset: 3px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 760px) {
+    .workshop-header { padding-block: .55rem; }
+    .header-inner { align-items: flex-start; gap: .55rem; }
+    .brand-mark { font-size: .9rem; }
+    .slide-quick-nav {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: .15rem 0 .35rem;
+      scrollbar-width: none;
+    }
+    .slide-quick-nav::-webkit-scrollbar { display: none; }
+    .quick-nav-link { flex: 0 0 auto; min-height: 38px; padding-inline: .8rem; }
+    .container { padding-inline: 1rem; }
+    .band { padding-block: 2.8rem; }
+    .headline-stack { padding-block: 1.3rem 2rem; }
+    .tile { padding: 1.2rem; border-radius: 1.1rem; }
+    .filter-bar { border-radius: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+
+  /* Footer light high-contrast credit link & clean hidden hyperlink */
+  .workshop-footer .footer-credit-link {
+    color: #f8faff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(248, 250, 255, 0.35);
+    padding-bottom: 2px;
+    transition: color .2s ease, border-color .2s ease, text-shadow .2s ease;
+  }
+  .workshop-footer .footer-credit-link:hover,
+  .workshop-footer .footer-credit-link:focus-visible {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+  }
+
+  /* Visual polish: subtle hero glow, refined glass & responsive mobile/desktop harmony */
+  .band#slide-1::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 50%;
+    transform: translateX(-50%);
+    width: min(920px, 95vw);
+    height: 360px;
+    background: radial-gradient(circle, rgba(73, 104, 232, 0.14), rgba(36, 165, 138, 0.06) 55%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .band#slide-1 > .container { position: relative; z-index: 1; }
+
+  .tile.figure {
+    position: relative;
+  }
+  .tile.figure::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--data-1), var(--data-3));
+    opacity: 0.7;
+  }
+  .tile.figure:nth-child(2)::after { background: linear-gradient(90deg, var(--data-2), #f4b183); }
+  .tile.figure:nth-child(3)::after { background: linear-gradient(90deg, var(--data-3), #68d3bd); }
+  .tile.figure:nth-child(4)::after { background: linear-gradient(90deg, var(--data-4), #c4a4f5); }
+
+  .presenter-pill {
+    background: rgba(20, 33, 61, 0.92);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .presenter-btn { color: #ffffff; }
+  .presenter-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+  @media (max-width: 640px) {
+    .presenter-pill {
+      bottom: 0.65rem;
+      gap: 0.25rem;
+      padding: 0.2rem 0.35rem;
+    }
+    .presenter-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding-inline: 0.65rem;
+      font-size: 0.78rem;
+    }
+    .presenter-status {
+      max-width: 155px;
+      font-size: 0.75rem;
+    }
+    .hero-actions {
+      gap: 0.65rem;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      justify-content: center;
+    }
+    .filter-bar {
+      border-radius: 1.15rem;
+      padding: 0.5rem;
+    }
+    .seg-btn {
+      flex: 1 1 calc(50% - 0.5rem);
+      min-height: 40px;
+      padding-inline: 0.75rem;
+      font-size: 0.82rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+  <header class="workshop-header">
+    <div class="container header-inner">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>کارگاه آموزشی جشنواره نوجوان خوارزمی — محور برنامه‌نویسی و هوش مصنوعی</span>
+      </div>
+      <nav class="slide-quick-nav" aria-label="ناوبری اسلایدها">
+        <a class="quick-nav-link active" href="#slide-1">شروع</a>
+        <a class="quick-nav-link" href="#slide-2">اصول و هوش مصنوعی</a>
+        <a class="quick-nav-link" href="#slide-3">۵ زیرمحور</a>
+        <a class="quick-nav-link" href="#slide-4">پیاده‌سازی ایده</a>
+        <a class="quick-nav-link" href="#slide-5">اقلام تحویلی</a>
+        <a class="quick-nav-link" href="#slide-6">داوری</a>
+        <a class="quick-nav-link" href="#slide-7">مراحل اجرا</a>
+        <a class="quick-nav-link" href="#slide-8">آزمونک</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SLIDE 1: Hero & Key Figures -->
+    <section id="slide-1" class="band" data-slide-index="1" data-slide-title="معرفی محور و اعداد کلیدی">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۱ · سیزدهمین دوره جشنواره نوجوان خوارزمی (۱۴۰۶–۱۴۰۵) · یادواره طرح شهید کاظمی آشتیانی</span>
+          <h1>راهنمای جامع محور برنامه‌نویسی و هوش مصنوعی</h1>
+          <p class="lede">
+            مسیر گام‌به‌گام برای دانش‌آموزان ۱۲ تا ۱۶ سال، دبیران راهنما و مدیران مدارس: از انتخاب زیرمحور و استانداردهای فنی تا تبدیل ایده به محصول واقعی و دفاع موفق در داوری.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#slide-3">
+              <span>کاوش در ۵ زیرمحور تخصصی</span>
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+            </a>
+            <a class="link-more" href="#slide-5">چک‌لیست آمادگی ارسال اثر ‹</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid reveal">
+          <div class="tile figure">
+            <div class="label">زیرمحور تخصصی</div>
+            <div class="value">۵</div>
+            <div class="caption">بازی، اپلیکیشن، وب تعاملی، امنیت سایبری و بدون رایانه</div>
+          </div>
+          <div class="tile figure">
+            <div class="label">فاز ساخت محصول</div>
+            <div class="value">۵</div>
+            <div class="caption">از نیازسنجی و طراحی الگوریتم تا تست و نسخه نهایی</div>
+          </div>
+          <div class="tile figure">
+            <div class="label">حد نصاب صعود و تقدیر</div>
+            <div class="value"><bdi dir="ltr">۸۰+</bdi></div>
+            <div class="caption">حداقل امتیاز از ۱۰۰ برای راهیابی منطقه‌ای و دریافت تقدیر</div>
+          </div>
+          <div class="tile figure">
+            <div class="label">زمان فیلم ارائه (دقیقه)</div>
+            <div class="value">۱۰</div>
+            <div class="caption">مدت پیشنهادی ویدئوی دفاع (حداقل ۵ و حداکثر ۱۵ دقیقه)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Core Rules & AI Transparency -->
+    <section id="slide-2" class="band alt" data-slide-index="2" data-slide-title="قوانین طلایی و شفافیت AI">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۲ · پیش‌شرط‌های الزامی همه تیم‌ها</span>
+          <h2>سه خط قرمز مشترک و قانون شفافیت هوش مصنوعی</h2>
+          <p class="lede">
+            پیش از نوشتن اولین خط کد یا ساخت سازه، رعایت این استانداردها از حذف یا کسر نمره اثر در داوری غیرحضوری جلوگیری می‌کند.
+          </p>
+        </div>
+
+        <div class="rules-bento reveal">
+          <div class="rules-stack">
+            <article class="tile interactive-card rule-card">
+              <div class="icon-badge" aria-hidden="true">
+                <i data-lucide="code-2"></i>
+              </div>
+              <div>
+                <h3>الزام کدنویسی متنی واقعی در ۳ زیرمحور نرم‌افزاری</h3>
+                <p>
+                  در زیرمحورهای <strong>بازی رایانه‌ای، اپلیکیشن و وب‌سایت تعاملی</strong>، استفاده از محیط‌های بلاکی (مانند اسکرچ) یا سامانه‌های مدیریت محتوای بدون کدنویسی (مانند وردپرس) مجاز نیست. ابزار انتخابی باید دقیقاً متناسب با قابلیت‌های مورد انتظار محصول باشد.
+                </p>
+              </div>
+            </article>
+
+            <article class="tile interactive-card rule-card">
+              <div class="icon-badge orange" aria-hidden="true">
+                <i data-lucide="shield-check"></i>
+              </div>
+              <div>
+                <h3>اصالت اثر و ممنوعیت کپی‌برداری عینی</h3>
+                <p>
+                  کپی‌برداری عینی از نمونه‌های موجود در اینترنت در هیچ زیرمحوری پذیرفته نمی‌شود. هر فرد یا تیم در طول جشنواره فقط مجاز به ارائه <strong>یک اثر</strong> است و باید خلاقیت خود را در حل یک نیاز واقعی نشان دهد.
+                </p>
+              </div>
+            </article>
+
+            <article class="tile interactive-card rule-card">
+              <div class="icon-badge green" aria-hidden="true">
+                <i data-lucide="file-check-2"></i>
+              </div>
+              <div>
+                <h3>تکمیل دقیق شناسنامه اثر (فرم ۹-۱) و حذف موارد اضافه</h3>
+                <p>
+                  دانش‌آموزان باید متناسب با ماهیت زیرمحور خود، فقط بخش‌های مرتبط و دارای مستندات شناسنامه اثر را تکمیل کنند و بخش‌های اضافه و غیرمرتبط را از گزارش خود حذف نمایند.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="tile interactive-card ai-spotlight-tile">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-md);">
+                <span class="chip">قانون طلایی هوش مصنوعی</span>
+                <span class="chip neutral">مجاز در همه زیرمحورها</span>
+              </div>
+              <h3>آیا استفاده از ابزارهای AI مجاز است؟</h3>
+              <p>
+                بله. دانش‌آموزان می‌توانند در همه زیرمحورها از ابزارهای هوش مصنوعی مانند <bdi dir="ltr">ChatGPT</bdi>، <bdi dir="ltr">Canva AI</bdi>، <bdi dir="ltr">GitHub Copilot</bdi> و <bdi dir="ltr">Runway ML</bdi> برای تقویت خلاقیت، طراحی رابط کاربری، داستان‌سرایی و دستیار کدنویسی استفاده کنند؛ به شرط تکمیل کامل <strong>جدول شفافیت هوش مصنوعی</strong>.
+              </p>
+            </div>
+
+            <table class="ai-mini-table" aria-label="ساختار جدول شفافیت هوش مصنوعی">
+              <thead>
+                <tr>
+                  <th>ابزار AI</th>
+                  <th>کاربرد در پروژه</th>
+                  <th>توضیح و تسلط دانش‌آموز (ستون کلیدی)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><bdi dir="ltr">Canva AI</bdi></td>
+                  <td>طراحی لوگو و پوستر</td>
+                  <td>نحوه پرامپت‌نویسی و ویرایش نهایی در Figma</td>
+                </tr>
+                <tr>
+                  <td><bdi dir="ltr">ChatGPT / Copilot</bdi></td>
+                  <td>رفع خطا و ایده‌پردازی</td>
+                  <td>تشریح منطق کد، اصلاح خروجی و دلیل انتخاب راه‌حل</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="ai-quote-box">
+              نکته کلیدی جلسه دفاع: ستون آخر جدول شفافیت هوش مصنوعی مهم‌ترین بخش آن است؛ داور در جلسه دفاع دقیقاً همین ستون را از دانش‌آموز می‌پرسد و بر اساس پاسخ او، نمره ردیف «تسلط فنی و توان تبیین» را تعیین می‌کند.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 5 Sub-Axes Bento & Interactive Explorer -->
+    <section id="slide-3" class="band" data-slide-index="3" data-slide-title="پنج زیرمحور تخصصی">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۳ · استانداردها، ابزارهای مجاز و ساختار امتیازدهی</span>
+          <h2>پنج زیرمحور تخصصی: کدام مسیر برای ایده شماست؟</h2>
+          <p class="lede">
+            بر اساس نوع ایده و مهارت خود یکی از پنج زیرمحور زیر را انتخاب کنید. روی هر کارت کلیک کنید تا نقشه پیاده‌سازی، ابزارهای مجاز و اقلام اختصاصی آن در پایین صفحه فعال شود.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="فیلتر دسته‌بندی زیرمحورها">
+          <button type="button" class="seg-btn active" onclick="filterAxes('all', this)">همه ۵ زیرمحور</button>
+          <button type="button" class="seg-btn" onclick="filterAxes('code', this)">کدنویسی متنی (بازی، اپ، وب)</button>
+          <button type="button" class="seg-btn" onclick="filterAxes('security', this)">شبکه و امنیت سایبری</button>
+          <button type="button" class="seg-btn" onclick="filterAxes('unplugged', this)">بدون رایانه (CS Unplugged)</button>
+        </div>
+
+        <div class="axes-grid reveal" id="axes-grid">
+          <!-- Axis 1: Games -->
+          <div class="axis-card-wrapper" data-category="code">
+            <article class="tile interactive-card axis-card is-selected" tabindex="0" data-axis="games" onclick="selectAxis('games')" onkeydown="handleCardKey(event, 'games')">
+              <div>
+                <div class="axis-header">
+                  <div class="axis-title-row">
+                    <div class="icon-badge" aria-hidden="true"><i data-lucide="gamepad-2"></i></div>
+                    <div>
+                      <span class="chip">ب-۱ · کدنویسی متنی</span>
+                      <h3 style="margin-top:var(--space-xs);">تولید بازی‌های رایانه‌ای</h3>
+                    </div>
+                  </div>
+                </div>
+                <ul class="axis-points" style="margin-top:var(--space-md);">
+                  <li><strong>الزام کدنویسی:</strong> استفاده از موتورها و زبان‌های متنی (<bdi dir="ltr">Godot, Unity, Python/C#</bdi>)؛ محیط‌های بلاکی مجاز نیست.</li>
+                  <li><strong>ساختار مراحل:</strong> حداقل <strong>۳ مرحله مجزا</strong> با امتیازدهی مستقل (تکرار یک مرحله صرفاً با تغییر رنگ، مرحله جدید محسوب نمی‌شود).</li>
+                  <li><strong>امتیاز ویژه:</strong> استفاده نوآورانه از سنسورهای دستگاه، حالت چندنفره یا ذخیره‌سازی امتیاز.</li>
+                  <li><strong>مستندات الزامی:</strong> تدوین سند طراحی بازی (<bdi dir="ltr">GDD</bdi>) منطبق با نسخه نهایی + ارسال نسخه دقیق موتور و همه کامپوننت‌ها.</li>
+                </ul>
+              </div>
+              <div class="axis-footer">
+                <div class="axis-meta">
+                  <span class="chip neutral">جدول شفافیت AI</span>
+                  <span class="chip neutral">۱۰۰ امتیاز داوری</span>
+                </div>
+                <span class="axis-select-hint">جزئیات و اقلام تحویلی ‹</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Axis 2: Applications -->
+          <div class="axis-card-wrapper" data-category="code">
+            <article class="tile interactive-card axis-card" tabindex="0" data-axis="apps" onclick="selectAxis('apps')" onkeydown="handleCardKey(event, 'apps')">
+              <div>
+                <div class="axis-header">
+                  <div class="axis-title-row">
+                    <div class="icon-badge green" aria-hidden="true"><i data-lucide="smartphone"></i></div>
+                    <div>
+                      <span class="chip accent-green">ب-۲ · انفرادی یا ۲ نفره</span>
+                      <h3 style="margin-top:var(--space-xs);">تولید برنامه‌های کاربردی (موبایل و دسکتاپ)</h3>
+                    </div>
+                  </div>
+                </div>
+                <ul class="axis-points" style="margin-top:var(--space-md);">
+                  <li><strong>ماهیت اثر:</strong> نرم‌افزار کاربردی قابل نصب و اجرا روی رایانه یا تلفن همراه برای حل یک نیاز واقعی.</li>
+                  <li><strong>الزام ابزار:</strong> کدنویسی متنی واقعی (<bdi dir="ltr">Python, Java, Kotlin, Flutter, C#</bdi>)؛ ابزارهای بلاکی و بدون کد مجاز نیست.</li>
+                  <li><strong>طراحی واکنش‌گرا:</strong> تطبیق رابط کاربری با اندازه‌های مختلف صفحه دارای <strong>امتیاز تشویقی</strong> است.</li>
+                  <li><strong>امنیت داده:</strong> رعایت نکات پایه امنیت داده (مانند رمزنگاری اطلاعات حساس کاربر) توسط داوران بررسی می‌شود.</li>
+                </ul>
+              </div>
+              <div class="axis-footer">
+                <div class="axis-meta">
+                  <span class="chip neutral">فایل نصبی + سورس</span>
+                  <span class="chip neutral">جدول شفافیت AI</span>
+                </div>
+                <span class="axis-select-hint">جزئیات و اقلام تحویلی ‹</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Axis 3: Interactive Websites -->
+          <div class="axis-card-wrapper" data-category="code">
+            <article class="tile interactive-card axis-card" tabindex="0" data-axis="web" onclick="selectAxis('web')" onkeydown="handleCardKey(event, 'web')">
+              <div>
+                <div class="axis-header">
+                  <div class="axis-title-row">
+                    <div class="icon-badge" aria-hidden="true"><i data-lucide="globe"></i></div>
+                    <div>
+                      <span class="chip">ب-۳ · انفرادی یا ۲ نفره</span>
+                      <h3 style="margin-top:var(--space-xs);">تولید وب‌سایت‌های تعاملی</h3>
+                    </div>
+                  </div>
+                </div>
+                <ul class="axis-points" style="margin-top:var(--space-md);">
+                  <li><strong>پویایی و دیتابیس:</strong> فراتر از صفحه ایستا؛ باید دارای حداقل <strong>یک جدول پایگاه داده پویا</strong> و هدف و مخاطب شفاف باشد.</li>
+                  <li><strong>فناوری‌های مجاز:</strong> فرانت‌اند (<bdi dir="ltr">HTML/CSS/JS, React, Vue, Angular</bdi>) + بک‌اند (<bdi dir="ltr">Django/Flask, PHP, Node.js, ASP.NET</bdi>) + دیتابیس (<bdi dir="ltr">MySQL, PostgreSQL, SQLite, MongoDB</bdi>).</li>
+                  <li><strong>کیفیت فنی و سئو:</strong> کارکرد بدون خطای همه صفحات و لینک‌ها، ریسپانسیو (امتیاز تشویقی)، تگ‌های <bdi dir="ltr">title</bdi> و <bdi dir="ltr">meta description</bdi> و آدرس‌های معنادار.</li>
+                  <li><strong>امنیت وب:</strong> پیشگیری از <bdi dir="ltr">SQL Injection</bdi> و <bdi dir="ltr">XSS</bdi> به همراه ارائه راهنمای کاربر و فلوچارت فنی.</li>
+                </ul>
+              </div>
+              <div class="axis-footer">
+                <div class="axis-meta">
+                  <span class="chip neutral">ممنوعیت وردپرس</span>
+                  <span class="chip neutral">جدول شفافیت AI</span>
+                </div>
+                <span class="axis-select-hint">جزئیات و اقلام تحویلی ‹</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Axis 4: Cybersecurity -->
+          <div class="axis-card-wrapper" data-category="security">
+            <article class="tile interactive-card axis-card" tabindex="0" data-axis="cyber" onclick="selectAxis('cyber')" onkeydown="handleCardKey(event, 'cyber')">
+              <div>
+                <div class="axis-header">
+                  <div class="axis-title-row">
+                    <div class="icon-badge orange" aria-hidden="true"><i data-lucide="shield-alert"></i></div>
+                    <div>
+                      <span class="chip accent-orange">ب-۴ · ۵۰ تهدید + ۵۰ دفاع</span>
+                      <h3 style="margin-top:var(--space-xs);">امنیت سایبری</h3>
+                    </div>
+                  </div>
+                </div>
+                <ul class="axis-points" style="margin-top:var(--space-md);">
+                  <li><strong>بخش اول — شبیه‌سازی تهدید (۵۰ امتیاز):</strong> طراحی و اجرای <strong>۲ سناریوی واقع‌گرایانه</strong> (وای‌فای خانه، شبکه مدرسه، دستگاه هوشمند) با آسیب‌پذیری مشخص و بردار حمله (فیشینگ، استراق‌سمع، <bdi dir="ltr">DDoS</bdi>، بدافزار).</li>
+                  <li><strong>بخش دوم — پیاده‌سازی دفاع (۵۰ امتیاز):</strong> اعمال کنترل دسترسی (<bdi dir="ltr">ACL</bdi>)، رمزنگاری (<bdi dir="ltr">WPA2/WPA3</bdi>) یا تشخیص نفوذ (<bdi dir="ltr">IDS</bdi>). دفاع چندلایه (پیشگیری + تشخیص) امتیاز خلاقیت بیشتر دارد.</li>
+                  <li><strong>اثبات اثربخشی:</strong> مقایسه مستند وضعیت <strong>«قبل از دفاع»</strong> (موفقیت حمله) و <strong>«بعد از دفاع»</strong> (مسدود شدن حمله).</li>
+                  <li><strong>مستندسازی:</strong> توپولوژی، فلوچارت حمله و دفاع، فایل <bdi dir="ltr">.pkt</bdi> یا <bdi dir="ltr">.gns3</bdi> (یا مجوز شبکه واقعی) و پاورپوینت حداکثر ۱۰ اسلاید.</li>
+                </ul>
+              </div>
+              <div class="axis-footer">
+                <div class="axis-meta">
+                  <span class="chip neutral">گزارش ۱۰ اسلایدی</span>
+                  <span class="chip neutral">جدول شفافیت AI</span>
+                </div>
+                <span class="axis-select-hint">جزئیات و اقلام تحویلی ‹</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Axis 5: CS Unplugged -->
+          <div class="axis-card-wrapper" data-category="unplugged">
+            <article class="tile interactive-card axis-card" tabindex="0" data-axis="unplugged" onclick="selectAxis('unplugged')" onkeydown="handleCardKey(event, 'unplugged')">
+              <div>
+                <div class="axis-header">
+                  <div class="axis-title-row">
+                    <div class="icon-badge purple" aria-hidden="true"><i data-lucide="puzzle"></i></div>
+                    <div>
+                      <span class="chip accent-purple">ب-۵ · ۳۵ + ۳۵ + ۳۰ امتیاز</span>
+                      <h3 style="margin-top:var(--space-xs);">برنامه‌نویسی بدون رایانه (<bdi dir="ltr">CS Unplugged</bdi>)</h3>
+                    </div>
+                  </div>
+                </div>
+                <ul class="axis-points" style="margin-top:var(--space-md);">
+                  <li><strong>ماجراجویی یکپارچه:</strong> هر سه بخش پروژه باید <strong>یک داستان مشترک</strong> (مانند کارخانه بازیافت یا نجات سیاره) را روایت کنند.</li>
+                  <li><strong>۱) سازه گلدبرگ الگوریتمی (۳۵ امتیاز):</strong> با مواد بازیافتی (مقوا، نی، بطری، چرخ‌دنده)؛ دارای نقطه شروع و پایان، حداقل ۱ شرط فیزیکی و ۱ حلقه فیزیکی (زمان حداکثر ۴۵ دقیقه).</li>
+                  <li><strong>۲) بازی رومیزی الگوریتمی (۳۵ امتیاز):</strong> کاملاً بدون رایانه با الگوریتم مشخص در مکانیک بازی، راهنمای قوانین و فلوچارت؛ زمان یک دور حداکثر ۱۵ دقیقه.</li>
+                  <li><strong>۳) بازی دیجیتال بدون کدنویسی متنی (۳۰ امتیاز):</strong> تکمیل‌کننده داستان به صورت کاملاً تعاملی و قابل‌بازی (انیمیشن یا اسلایدشو پذیرفته نیست).</li>
+                </ul>
+              </div>
+              <div class="axis-footer">
+                <div class="axis-meta">
+                  <span class="chip neutral">انفرادی یا ۲ نفره</span>
+                  <span class="chip neutral">جدول شفافیت AI</span>
+                </div>
+                <span class="axis-select-hint">جزئیات و اقلام تحویلی ‹</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Spotlight Detail Panel -->
+        <div class="tile spotlight-panel reveal" id="axis-spotlight" aria-live="polite">
+          <div class="spotlight-pills">
+            <button type="button" class="seg-btn active" data-spot-btn="games" onclick="selectAxis('games')">بازی‌های رایانه‌ای</button>
+            <button type="button" class="seg-btn" data-spot-btn="apps" onclick="selectAxis('apps')">برنامه‌های کاربردی</button>
+            <button type="button" class="seg-btn" data-spot-btn="web" onclick="selectAxis('web')">وب‌سایت‌های تعاملی</button>
+            <button type="button" class="seg-btn" data-spot-btn="cyber" onclick="selectAxis('cyber')">امنیت سایبری</button>
+            <button type="button" class="seg-btn" data-spot-btn="unplugged" onclick="selectAxis('unplugged')">بدون رایانه</button>
+          </div>
+          <div id="spotlight-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 5-Step Product Development Roadmap -->
+    <section id="slide-4" class="band alt" data-slide-index="4" data-slide-title="۵ گام پیاده‌سازی ایده">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۴ · الگوی اجرایی ساخت محصول و شناسنامه اثر</span>
+          <h2>دانش‌آموزان چطور ایده خود را پیاده‌سازی کنند؟</h2>
+          <p class="lede">
+            ساخت پروژه در جشنواره مانند یک مأموریت ۵ فازی طراحی شده است. دانش‌آموزان تشویق می‌شوند از متدولوژی‌های چابک مانند <bdi dir="ltr">Scrum</bdi> ساده‌شده استفاده کرده و هر گام را مستقیماً در شناسنامه اثر مستند کنند.
+          </p>
+        </div>
+
+        <div class="roadmap-steps reveal" role="tablist" aria-label="پنج گام ساخت محصول">
+          <button type="button" class="tile interactive-card step-card is-selected" data-step="1" onclick="selectStep(1)">
+            <span class="step-num">گام ۰۱</span>
+            <h3>شناخت مسئله</h3>
+            <p>نیازسنجی واقعی، مصاحبه و پرسشنامه با مخاطب هدف</p>
+          </button>
+          <button type="button" class="tile interactive-card step-card" data-step="2" onclick="selectStep(2)">
+            <span class="step-num">گام ۰۲</span>
+            <h3>طراحی راه‌حل</h3>
+            <p>سناریو، الگوریتم، فلوچارت و طراحی <bdi dir="ltr">UI/UX</bdi></p>
+          </button>
+          <button type="button" class="tile interactive-card step-card" data-step="3" onclick="selectStep(3)">
+            <span class="step-num">گام ۰۳</span>
+            <h3>نسخه اولیه (<bdi dir="ltr">MVP</bdi>)</h3>
+            <p>کدنویسی یا ساخت مرحله‌به‌مرحله ساده برای تست</p>
+          </button>
+          <button type="button" class="tile interactive-card step-card" data-step="4" onclick="selectStep(4)">
+            <span class="step-num">گام ۰۴</span>
+            <h3>تست و بازخورد</h3>
+            <p>ارزیابی توسط معلم و همکلاسی‌ها در ۵ بُعد کلیدی</p>
+          </button>
+          <button type="button" class="tile interactive-card step-card" data-step="5" onclick="selectStep(5)">
+            <span class="step-num">گام ۰۵</span>
+            <h3>اصلاح و نسخه نهایی</h3>
+            <p>رفع خطاها، تکمیل شناسنامه و ضبط فیلم ۱۰ دقیقه‌ای</p>
+          </button>
+        </div>
+
+        <div class="tile step-detail-tile reveal" id="step-detail-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Deliverables Matrix & Interactive Readiness Checker -->
+    <section id="slide-5" class="band" data-slide-index="5" data-slide-title="بسته تحویلی و چک‌لیست">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۵ · استاندارد بسته‌بندی و ارسال اثر</span>
+          <h2>اقلام تحویلی اجباری و چک‌لیست آمادگی ارسال</h2>
+          <p class="lede">
+            همه تیم‌ها باید بسته تحویلی کامل را به همراه فیلم ارائه ۵ تا ۱۵ دقیقه‌ای (طول پیشنهادی ۱۰ دقیقه) آماده و در سامانه جشنواره بارگذاری کنند.
+          </p>
+        </div>
+
+        <div class="tile table-wrap reveal">
+          <table class="showroom-table" aria-label="جدول اقلام تحویلی اجباری محور برنامه‌نویسی">
+            <thead>
+              <tr>
+                <th>زیرمحور</th>
+                <th>اقلام تحویلی مشترک</th>
+                <th>اقلام تحویلی اختصاصی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>بازی، اپلیکیشن، وب‌سایت</strong></td>
+                <td>۱) شناسنامه اثر تکمیل‌شده (فرم ۹-۱)؛ ۲) فیلم ارائه (۵ تا ۱۵ دقیقه)؛ ۳) فلوچارت یا شبه‌کد کلی پروژه</td>
+                <td>سورس کد کامل (فایل فشرده) + فایل اجرایی قابل نصب یا لینک معتبر دسترسی + جدول شفافیت AI (و سند GDD برای بازی)</td>
+              </tr>
+              <tr>
+                <td><strong>امنیت سایبری</strong></td>
+                <td>۱) شناسنامه اثر تکمیل‌شده؛ ۲) فیلم ارائه؛ ۳) فلوچارت گام‌به‌گام حمله و دفاع</td>
+                <td>فایل‌های شبیه‌سازی (پسوند <bdi dir="ltr">.pkt</bdi> یا <bdi dir="ltr">.gns3</bdi>) و/یا مستندات و تصاویر پیاده‌سازی واقعی شبکه + گزارش کوتاه پاورپوینت (حداکثر ۱۰ اسلاید)</td>
+              </tr>
+              <tr>
+                <td><strong>برنامه‌نویسی بدون رایانه (<bdi dir="ltr">CS Unplugged</bdi>)</strong></td>
+                <td>۱) شناسنامه اثر تکمیل‌شده؛ ۲) فیلم ارائه؛ ۳) فلوچارت سازه گلدبرگ و بازی رومیزی</td>
+                <td>تصاویر مرحله‌به‌مرحله سازه گلدبرگ + تصاویر و قوانین کامل بازی رومیزی + سورس، فایل اجرایی یا لینک بازی دیجیتال تعاملی</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="checklist-grid reveal">
+          <div class="tile">
+            <span class="chip" style="margin-bottom:var(--space-sm);">ابزار آمادگی تیم</span>
+            <h3>سنجش آمادگی بسته تحویلی شما</h3>
+            <p style="margin-bottom:var(--space-lg);">
+              زیرمحور پروژه خود را انتخاب کنید و موارد تکمیل‌شده را تیک بزنید؛ وضعیت پیشرفت شما به‌صورت خودکار ذخیره می‌شود.
+            </p>
+
+            <div class="form-field">
+              <label for="checklist-axis-select">انتخاب زیرمحور پروژه:</label>
+              <select id="checklist-axis-select" class="select-input" onchange="changeChecklistAxis(this.value)">
+                <option value="games">تولید بازی‌های رایانه‌ای</option>
+                <option value="apps">تولید برنامه‌های کاربردی (موبایل/دسکتاپ)</option>
+                <option value="web">تولید وب‌سایت‌های تعاملی</option>
+                <option value="cyber">امنیت سایبری</option>
+                <option value="unplugged">برنامه‌نویسی بدون رایانه (CS Unplugged)</option>
+              </select>
+            </div>
+
+            <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:var(--space-md);">
+              <span style="font-weight:600; color:var(--on-surface);">درصد آمادگی تحویل</span>
+              <span id="checklist-percent" style="font-family:var(--font-headline); font-size:1.75rem; font-weight:800; font-variant-numeric:tabular-nums;">۰٪</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="checklist-progress-bar"></div>
+            </div>
+            <p id="checklist-status-msg" style="font-size:0.9rem; color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+              موارد آماده را علامت بزنید تا وضعیت بسته تحویلی مشخص شود.
+            </p>
+            <button type="button" class="btn-secondary" id="reset-checklist-btn" onclick="resetChecklist(this)">بازنشانی چک‌لیست</button>
+          </div>
+
+          <div class="tile">
+            <h3 id="checklist-title" style="margin-bottom:var(--space-md);">چک‌لیست اختصاصی زیرمحور</h3>
+            <div class="checklist-items" id="checklist-items-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Judging Rubric & Teacher Talent Indicators -->
+    <section id="slide-6" class="band alt" data-slide-index="6" data-slide-title="معیارهای داوری و امتیازدهی">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۶ · شفافیت کامل در ارزیابی جشنواره و کلاس درس</span>
+          <h2>داوران و معلمان به چه مهارت‌هایی بیشترین امتیاز را می‌دهند؟</h2>
+          <p class="lede">
+            بررسی فرم ارزیابی ۱۰۰ امتیازی (نمون‌برگ ۹-۲) و سنجه‌های استعدادیابی معلم نشان می‌دهد که تسلط بر الگوریتم، رفع اشکال زنده و شفافیت هوش مصنوعی، وزن تعیین‌کننده دارند.
+          </p>
+        </div>
+
+        <div class="charts-grid reveal">
+          <div class="tile chart-tile">
+            <div>
+              <span class="chip">نمون‌برگ ۹-۲ · ۱۰۰ امتیاز</span>
+              <h3 style="margin-top:var(--space-sm);">توزیع وزن معیارهای داوری (الگوی ساخت بازی)</h3>
+              <p style="font-size:0.92rem;">
+                ۶ معیار کلیدی با <strong>ضریب ۲ (هرکدام ۱۰ امتیاز = مجموع ۶۰ امتیاز)</strong> در برابر ۸ معیار ضریب ۱ (هرکدام ۵ امتیاز = ۴۰ امتیاز).
+              </p>
+            </div>
+            <div class="chart-box">
+              <canvas id="judgingChart" aria-label="نمودار وزن معیارهای داوری جشنواره"></canvas>
+            </div>
+          </div>
+
+          <div class="tile chart-tile">
+            <div>
+              <span class="chip accent-orange">ویژه کلاس درس کار و فناوری</span>
+              <h3 style="margin-top:var(--space-sm);">سنجه‌های مشاهده مستقیم معلم برای استعدادیابی</h3>
+              <p style="font-size:0.92rem;">
+                ۶۰٪ نمره استعدادیابی کلاسی به تجزیه منطقی مسئله، تسلط عملی بر زبان یا شبیه‌ساز و اشکال‌زدایی علمی اختصاص دارد.
+              </p>
+            </div>
+            <div class="chart-box">
+              <canvas id="teacherChart" aria-label="نمودار سنجه‌های استعدادیابی معلم در کلاس درس"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile defense-callout reveal">
+          <div style="max-width:65ch;">
+            <h3>چرا «تغییر لحظه‌ای در جلسه دفاع» ۱۰ امتیاز مستقیم دارد؟</h3>
+            <p>
+              در فرم داوری تخصصی، داور علاوه بر بررسی کد و محصول، از دانش‌آموز می‌خواهد در همان جلسه یک قانون، مرحله یا مکانیک را به‌صورت لحظه‌ای تغییر دهد یا خطای ساده‌ای را رفع کند تا اطمینان یابد دانش‌آموز مالک واقعی منطق و کد اثر خود است.
+            </p>
+          </div>
+          <span class="chip accent-green">ضریب ۲ در فرم داوری · ۱۰٪ کل نمره</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Execution Process (School -> Region -> Province -> National) & Roles -->
+    <section id="slide-7" class="band" data-slide-index="7" data-slide-title="فرآیند اجرا و نقش عوامل">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۷ · ویژه مدیران، راهبران و سرگروه‌های آموزشی</span>
+          <h2>مسیر صعود از انجمن علمی مدرسه تا مرحله کشوری</h2>
+          <p class="lede">
+            فرآیند اجرایی محور برنامه‌نویسی در سه سطح مدرسه‌ای، منطقه‌ای و استانی طراحی شده تا ضمن شناسایی استعدادها، گواهی مهارت «هر دانش‌آموز، یک مهارت» نیز صادر شود.
+          </p>
+        </div>
+
+        <div class="stages-grid reveal">
+          <article class="tile interactive-card stage-tile">
+            <span class="chip">ایستگاه ۱ · مدرسه</span>
+            <h3>۱۱ گام تولید و ۲ فاز داوری</h3>
+            <p>
+              تشکیل انجمن علمی برنامه‌نویسی، آموزش با فیلم‌های پورتال <bdi dir="ltr">lse.medu.gov.ir</bdi>، داوری غیرحضوری آثار و سپس دفاع ۱۵ دقیقه‌ای ۵ اثر برتر (۱ اثر از هر زیرمحور). ثبت‌نام نهایی در <bdi dir="ltr">my.medu.ir</bdi> با کمک ناظر مدرسه.
+            </p>
+          </article>
+
+          <article class="tile interactive-card stage-tile">
+            <span class="chip accent-orange">ایستگاه ۲ · منطقه</span>
+            <h3>حداقل ۵ داور و حد نصاب ۸۰</h3>
+            <p>
+              بررسی مستندات و فیلم در فاز غیرحضوری توسط حداقل ۵ داور تخصصی. آثار دارای نمره <strong>۸۰ به بالا</strong> (حداکثر ۶ اثر در هر زیرمحور) به رویداد علمی-فناوری راه می‌یابند و ۱ اثر از هر زیرمحور به استان می‌رود.
+            </p>
+          </article>
+
+          <article class="tile interactive-card stage-tile">
+            <span class="chip accent-purple">ایستگاه ۳ · استان تا کشور</span>
+            <h3>دفاع آنلاین، سؤالات چالشی و نهایی</h3>
+            <p>
+              فاز اول بررسی مستندات، فاز دوم دفاع آنلاین ۱۵ دقیقه‌ای (پرسش فنی، سؤالات «چه می‌شد اگر» و بررسی شفافیت AI)، و فاز سوم رویداد حضوری ۳ تیم برتر هر زیرمحور برای معرفی ۱ اثر به مرحله کشوری.
+            </p>
+          </article>
+
+          <article class="tile interactive-card stage-tile">
+            <span class="chip accent-green">ایستگاه ۴ · تشویق و مهارت</span>
+            <h3>تقدیر و گواهی مهارتی</h3>
+            <p>
+              تقدیر از کلیه آثار با نمره ۸۰+ و همه راهیافتگان مرحله سوم استانی (تیم‌ها، معلمان راهنما، ناظران و مدیران). همچنین طبق طرح <strong>«هر دانش‌آموز، یک مهارت»</strong>، مدیر مدرسه با تأیید دبیر، گواهی مهارت صادر می‌کند.
+            </p>
+          </article>
+        </div>
+
+        <div class="roles-grid reveal">
+          <div class="tile">
+            <h3>نقش دانش‌آموز</h3>
+            <p>
+              ثبت‌نام در انجمن علمی مدرسه، استفاده از آموزش‌های رسمی، انتخاب یک زیرمحور متناسب با علاقه، پرهیز از کپی‌برداری، اجرای ۵ فاز پروژه و آمادگی برای توضیح شفاف ابزارهای AI و تغییر لحظه‌ای در دفاع.
+            </p>
+          </div>
+          <div class="tile">
+            <h3>نقش دبیر کار و فناوری و انجمن</h3>
+            <p>
+              معرفی فناوری‌های نوین در کلاس و برنامه صبحگاهی، ثبت مشاهدات استعدادیابی بر اساس ۶ سنجه کلاسی، هدایت تیم‌ها در طراحی الگوریتم و <bdi dir="ltr">UI</bdi>، نظارت بر امنیت شبکه‌های تست و تأیید شایستگی برای گواهی مهارت.
+            </p>
+          </div>
+          <div class="tile">
+            <h3>نقش مدیر و راهبر مدرسه</h3>
+            <p>
+              نظارت کلی بر رویداد مدرسه، برگزاری جلسه دفاع ۱۵ دقیقه‌ای ۵ اثر برتر، اطمینان از بارگذاری صحیح لینک پوشه فشرده و شناسنامه در <bdi dir="ltr">my.medu.ir</bdi>، و صدور گواهی مهارت و تقدیرنامه‌ها.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Interactive Workshop Quick-Check -->
+    <section id="slide-8" class="band alt" data-slide-index="8" data-slide-title="آزمونک آمادگی کارگاه">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">اسلاید ۰۸ · تمرین تعاملی پایانی کارگاه</span>
+          <h2>داور شوید: آیا این پروژه‌ها استاندارد جشنواره را دارند؟</h2>
+          <p class="lede">
+            چهار سناریوی واقعی را با هم بررسی کنیم تا از مهم‌ترین خطاهای رایج دانش‌آموزان در ارسال اثر پیشگیری شود.
+          </p>
+        </div>
+
+        <div class="quiz-grid reveal" id="quiz-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="workshop-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div class="footer-credit">
+          <h3><a href="https://ble.ir/join/9soFcrfJNC" target="_blank" rel="noopener noreferrer" class="footer-credit-link">طراح آموزشی و توسعه تخصصی: دکتر مریم هوتی‌نژاد، سرگروه هوش‌مصنوعی</a></h3>
+          <p>ارائه کارگاهی ویژه سرگروه‌های آموزشی، مدیران مدارس، دبیران راهنما و دانش‌آموزان شرکت‌کننده در جشنواره نوجوان خوارزمی</p>
+        </div>
+        <a class="btn-primary" href="#slide-1">
+          <span>بازگشت به ابتدای اسلایدها</span>
+          <i data-lucide="arrow-up" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <p class="footer-sources">
+        منبع محتوای علمی و اجرایی: شیوه‌نامه سیزدهمین دوره جشنواره نوجوان خوارزمی (سال تحصیلی ۱۴۰۶–۱۴۰۵) — محور ۷: برنامه‌نویسی و هوش مصنوعی    <bdi dir="ltr"> </bdi> و <bdi dir="ltr"> </bdi> ثبت‌نام اثر در سامانه <bdi dir="ltr">my.medu.ir</bdi> انجام می‌شود.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Workshop Slide Navigator -->
+  <nav class="presenter-pill" aria-label="کنترل اسلایدهای کارگاه">
+    <button type="button" class="presenter-btn" id="prev-slide-btn" onclick="stepSlide(-1)" aria-label="اسلاید قبلی">
+      <i data-lucide="chevron-right" aria-hidden="true"></i>
+      <span>قبلی</span>
+    </button>
+    <span class="presenter-status" id="slide-status-text">اسلاید ۱ از ۸ · معرفی محور</span>
+    <button type="button" class="presenter-btn" id="next-slide-btn" onclick="stepSlide(1)" aria-label="اسلاید بعدی">
+      <span>بعدی</span>
+      <i data-lucide="chevron-left" aria-hidden="true"></i>
+    </button>
+  </nav>
+
+  <api-shim></api-shim>
+
+  <script>
+    const AXES_DATA = {
+      games: {
+        title: `تولید بازی‌های رایانه‌ای (زیرمحور ب-۱)`,
+        badge: `کدنویسی متنی الزامی · سند GDD`,
+        summary: `طراحی یک بازی تعاملی با داستان و هدف شفاف، حداقل سه مرحله متمایز با امتیازدهی مستقل، و کدنویسی ماژولار در زبان یا موتور بازی‌سازی متنی.`,
+        implementation: [
+          `تدوین سند طراحی بازی (GDD) شامل داستان، مکانیک‌ها، قوانین امتیازدهی و رابط کاربری پیش از شروع کدنویسی.`,
+          `پیاده‌سازی حداقل ۳ مرحله مجزا با چالش و منطق مستقل (تغییر رنگ محیط، مرحله جدید حساب نمی‌شود).`,
+          `استفاده از موتورهای متنی مانند Godot، Unity یا زبان‌هایی مثل Python و C# و ارسال نسخه دقیق موتور و کامپوننت‌ها.`,
+          `افزودن قابلیت‌های امتیازآور مانند ذخیره‌سازی امتیاز، حالت چندنفره یا بهره‌گیری از سنسورهای دستگاه.`
+        ],
+        deliverables: [
+          `شناسنامه اثر تکمیل‌شده (فرم ۹-۱) به همراه سند طراحی بازی (GDD)`,
+          `سورس کد کامل پروژه (فشرده) + فایل اجرایی قابل اجرا یا لینک معتبر`,
+          `فلوچارت یا شبه‌کد منطق اصلی بازی + جدول کامل شفافیت هوش مصنوعی`,
+          `فیلم ارائه ۵ تا ۱۵ دقیقه‌ای (پیشنهادی ۱۰ دقیقه) با نمایش گیم‌پلی و توضیح کد`
+        ]
+      },
+      apps: {
+        title: `تولید برنامه‌های کاربردی موبایل و دسکتاپ (زیرمحور ب-۲)`,
+        badge: `انفرادی یا ۲ نفره · فایل قابل نصب`,
+        summary: `ساخت نرم‌افزار کاربردی قابل نصب و اجرا روی تلفن همراه یا رایانه برای حل یک مسئله واقعی دانش‌آموزی یا اجتماعی با رعایت امنیت پایه داده‌ها.`,
+        implementation: [
+          `انجام نیازسنجی واقعی (مثلاً مصاحبه با همکلاسی‌ها برای اپلیکیشن مدیریت زمان یا حل معادلات درسی).`,
+          `طراحی رابط کاربری ساده و واکنش‌گرا در Figma یا Canva AI برای تطبیق با اندازه‌های مختلف صفحه (امتیاز تشویقی).`,
+          `کدنویسی متنی با ابزارهایی مانند Kotlin، Flutter، Python یا C# (ابزارهای بلاکی و بدون کد مجاز نیستند).`,
+          `پیاده‌سازی نکات پایه امنیت داده از جمله رمزنگاری اطلاعات حساس کاربر و اعتبارسنجی ورودی‌ها.`
+        ],
+        deliverables: [
+          `شناسنامه اثر تکمیل‌شده (فرم ۹-۱) متناسب با فازهای ۵گانه ساخت نرم‌افزار`,
+          `فایل نصبی یا اجرایی معتبر (روی موبایل یا دسکتاپ) + سورس کد کامل فشرده`,
+          `فلوچارت عملکرد بخش‌های اصلی + گزارش تست سازگاری روی دستگاه‌ها`,
+          `جدول شفافیت هوش مصنوعی + فیلم ارائه ۵ تا ۱۵ دقیقه‌ای`
+        ]
+      },
+      web: {
+        title: `تولید وب‌سایت‌های تعاملی (زیرمحور ب-۳)`,
+        badge: `پویا و مبتنی بر پایگاه داده · ضد XSS و SQLi`,
+        summary: `طراحی وب‌سایت پویا که با تعامل کاربران زنده می‌شود و فراتر از صفحات ایستا، به پایگاه داده متصل است و اصول سئو و امنیت وب را رعایت می‌کند.`,
+        implementation: [
+          `تعریف دقیق عنوان، هدف و کاربران هدف در ابتدای پروژه و طراحی معماری مناسب (مانند MVC در Django یا Flask).`,
+          `پیاده‌سازی فرانت‌اند با HTML/CSS/JavaScript (یا React، Vue، Angular) و اتصال به بک‌اند (Python، PHP، Node.js، ASP.NET).`,
+          `ایجاد حداقل یک جدول پایگاه داده پویا (MySQL، PostgreSQL، SQLite یا MongoDB) و اطمینان از سلامت همه لینک‌ها و صفحات.`,
+          `رعایت سئو پایه (تگ‌های title، meta description و آدرس‌های معنادار)، طراحی ریسپانسیو و پیشگیری از SQL Injection و XSS.`
+        ],
+        deliverables: [
+          `شناسنامه اثر تکمیل‌شده + راهنمای کاربر و مستندات فنی (فلوچارت بخش‌های اصلی)`,
+          `سورس کد کامل فرانت‌اند و بک‌اند (فشرده) به همراه اسکریپت یا فایل پایگاه داده`,
+          `لینک معتبر دسترسی آنلاین یا راهنمای راه‌اندازی کامل محلی + جدول شفافیت AI`,
+          `فیلم ارائه ۵ تا ۱۵ دقیقه‌ای شامل نمایش تعامل با دیتابیس و صفحات بدون خطا`
+        ]
+      },
+      cyber: {
+        title: `امنیت سایبری (زیرمحور ب-۴)`,
+        badge: `۵۰ امتیاز تهدید + ۵۰ امتیاز دفاع`,
+        summary: `پروژه دو بخشی به هم پیوسته: شبیه‌سازی ۲ سناریوی تهدید واقع‌گرایانه در زندگی روزمره و طراحی دفاع مؤثر با مقایسه مستند قبل و بعد از دفاع.`,
+        implementation: [
+          `انتخاب ۲ سناریوی ملموس (مثل وای‌فای خانه، شبکه مدرسه یا دستگاه هوشمند خانگی) با آسیب‌پذیری و بردار حمله مشخص (فیشینگ، استراق‌سمع، DDoS، MITM).`,
+          `طراحی توپولوژی شبکه و پیاده‌سازی شبیه‌سازی در ابزارهایی مانند Packet Tracer یا GNS3 (یا شبکه واقعی با مجوز کتبی صاحب شبکه و نظارت معلم).`,
+          `طراحی اقدامات دفاعی متناسب (ACL، رمزنگاری WPA2/WPA3، سیستم تشخیص نفوذ IDS)؛ ترکیب پیشگیری و تشخیص امتیاز خلاقیت بیشتری دارد.`,
+          `ثبت شواهد دقیق «قبل از دفاع» (موفقیت حمله) و «بعد از دفاع» (مهار حمله) و ترسیم فلوچارت حمله و دفاع.`
+        ],
+        deliverables: [
+          `شناسنامه اثر تکمیل‌شده + فلوچارت گام‌به‌گام سناریوهای حمله و دفاع`,
+          `فایل‌های شبیه‌سازی قابل اجرا با پسوند .pkt یا .gns3 (یا تصاویر و مجوز شبکه واقعی)`,
+          `گزارش کوتاه پاورپوینت (حداکثر ۱۰ اسلاید) شامل توپولوژی و مقایسه قبل/بعد دفاع`,
+          `جدول شفافیت هوش مصنوعی + فیلم ارائه ۵ تا ۱۵ دقیقه‌ای`
+        ]
+      },
+      unplugged: {
+        title: `برنامه‌نویسی بدون رایانه — CS Unplugged (زیرمحور ب-۵)`,
+        badge: `۳۵ سازه + ۳۵ رومیزی + ۳۰ دیجیتال`,
+        summary: `یک ماجراجویی داستان‌محور یکپارچه در ۳ بخش به هم پیوسته برای پرورش تفکر الگوریتمی بدون کدنویسی پیچیده.`,
+        implementation: [
+          `انتخاب یک داستان مشترک واحد (مانند کارخانه بازیافت یا مسیر نجات سیاره) که هر سه بخش آن را روایت کنند.`,
+          `ساخت سازه گلدبرگ الگوریتمی با مواد بازیافتی (مقوا، نی، بطری، چرخ‌دنده) دارای نقطه شروع و پایان، حداقل ۱ شرط فیزیکی و ۱ حلقه فیزیکی (حداکثر ۴۵ دقیقه).`,
+          `طراحی بازی رومیزی کاملاً بدون رایانه با حداقل ۱ الگوریتم مشخص، دفترچه قوانین، فلوچارت و زمان بازی حداکثر ۱۵ دقیقه برای سن ۱۲ تا ۱۶ سال.`,
+          `تکمیل ماجراجویی با یک بازی دیجیتال تعامل‌محور بدون کدنویسی متنی (قابل بازی؛ انیمیشن و اسلایدشو پذیرفته نیست).`
+        ],
+        deliverables: [
+          `شناسنامه اثر تکمیل‌شده + فلوچارت الگوریتم سازه و بازی رومیزی`,
+          `تصاویر مرحله‌به‌مرحله ساخت سازه گلدبرگ + تصاویر و قوانین کامل بازی رومیزی`,
+          `فایل سورس، فایل اجرایی یا لینک بازی دیجیتال تعاملی + جدول شفافیت AI`,
+          `فیلم ارائه ۵ تا ۱۵ دقیقه‌ای شامل اجرای عملی سازه و توضیح قوانین بازی رومیزی`
+        ]
+      }
+    };
+
+    const STEPS_DATA = {
+      1: {
+        title: `گام ۱: شناخت مسئله و فاز تجزیه و تحلیل نیازسنجی`,
+        goal: `مشخص کنید پروژه قرار است چه نیاز یا مشکل واقعی را برای چه گروه کاربری حل کند.`,
+        actions: [
+          `انجام نیازسنجی میدانی با روش‌هایی مثل مصاحبه، پرسشنامه یا تحلیل SWOT با همکلاسی‌ها و دبیران.`,
+          `تبدیل مسائل درسی (ریاضی، علوم، کار و فناوری) یا مسائل روزمره مدرسه به یک ایده مشخص.`,
+          `تکمیل «جدول نیازهای پروژه» در شناسنامه اثر (نیاز، توضیح و ابزار پیشنهادی).`
+        ],
+        exampleLabel: `نمونه عملی دانش‌آموزی:`,
+        exampleText: `نیازسنجی از همکلاسی‌ها برای شناسایی مشکل مدیریت زمان تکالیف و طراحی جدول نیازهای اپلیکیشن برنامه‌ریزی درسی.`
+      },
+      2: {
+        title: `گام ۲: طراحی راه‌حل، الگوریتم و رابط کاربری`,
+        goal: `پیش از کدنویسی یا ساخت سازه، نقشه دقیق، فلوچارت و ساختار پروژه را ترسیم کنید.`,
+        actions: [
+          `طراحی الگوریتم یا سناریو و ترسیم فلوچارت اتصال بخش‌ها (مثلاً: کاربر دکمه را می‌زند ← تکلیف ذخیره می‌شود).`,
+          `طراحی اولیه رابط کاربری روی کاغذ یا با ابزارهای Figma و Canva AI، یا طراحی توپولوژی شبکه / ۳ معمای کاغذی.`,
+          `مشخص کردن ورودی‌ها، خروجی‌ها و ساختار داده در فرم ب (فاز طراحی) شناسنامه اثر.`
+        ],
+        exampleLabel: `نمونه عملی دانش‌آموزی:`,
+        exampleText: `ترسیم فلوچارت الگوریتم بهینه مرتب‌سازی زباله‌ها برای بازی دیجیتال یا طراحی رابط کاربری در Figma با بازخورد گروهی.`
+      },
+      3: {
+        title: `گام ۳: ساخت نسخه اولیه (MVP / آزمایشی)`,
+        goal: `ساده‌ترین نسخه قابل کار و قابل تست را بسازید و گام‌به‌گام توسعه دهید.`,
+        actions: [
+          `مدیریت کار تیمی با متدولوژی‌هایی مانند Scrum ساده‌شده و تقسیم پروژه به بخش‌های کوچک.`,
+          `کدنویسی ماژولار و خوانا به همراه کامنت‌گذاری، یا ساخت مرحله‌به‌مرحله سازه فیزیکی گلدبرگ.`,
+          `ثبت همه ابزارهای هوش مصنوعی به‌کاررفته در جدول شفافیت AI هم‌زمان با پیشرفت پروژه.`
+        ],
+        exampleLabel: `نمونه عملی دانش‌آموزی:`,
+        exampleText: `ساخت هسته اولیه بازی با Godot یا پیاده‌سازی یک سناریوی حمله MITM در شبیه‌ساز و تست اتصال اولیه بخش‌ها.`
+      },
+      4: {
+        title: `گام ۴: تست و دریافت بازخورد واقعی`,
+        goal: `عملکرد محصول را با روش علمی آزمایش کنید و ایرادات پنهان را از نگاه کاربران بیابید.`,
+        actions: [
+          `تست در ۶ محور شناسنامه: ۱) نصب و سازگاری روی دستگاه‌ها، ۲) سهولت رابط کاربری، ۳) عملکرد بدون خطا، ۴) امنیت، ۵) صحت محتوا، ۶) بومی‌سازی برای دانش‌آموزان ایرانی.`,
+          `ارائه نسخه اولیه به معلم راهنما، خانواده یا همکلاسی‌ها (مثلاً تست با ۱۰ دوست) و ثبت بازخوردهای دریافتی.`,
+          `اشکال‌زدایی سیستماتیک و علمی به جای آزمون‌وخطای تصادفی.`
+        ],
+        exampleLabel: `نمونه عملی دانش‌آموزی:`,
+        exampleText: `تست اپلیکیشن روی دو گوشی مختلف، شناسایی ناخوانا بودن فونت در صفحه کوچک و ثبت پیشنهادهای معلم برای اصلاح.`
+      },
+      5: {
+        title: `گام ۵: اصلاح، مستندسازی و آماده سازی نسخه نهایی`,
+        goal: `بر اساس بازخوردها نسخه نهایی را صیقل دهید و بسته تحویلی کامل را ببندید.`,
+        actions: [
+          `اعمال تغییرات اصلاحی بر اساس بازخوردهای تست و اطمینان از کارکرد بدون خطای همه صفحات و مراحل.`,
+          `بازبینی شناسنامه اثر (فرم ۹-۱): حذف بخش‌های اضافه نامرتبط با زیرمحور و الصاق فلوچارت‌ها و تصاویر.`,
+          `ضبط فیلم ارائه ۵ تا ۱۵ دقیقه‌ای (پیشنهادی ۱۰ دقیقه) و فشرده‌سازی فایل‌های تحویلی برای بارگذاری.`
+        ],
+        exampleLabel: `نمونه عملی دانش‌آموزی:`,
+        exampleText: `ارائه نسخه نهایی به همراه فیلم ۱۰ دقیقه‌ای نمایش زنده محصول، توضیح ستون آخر جدول شفافیت AI و بارگذاری در سامانه.`
+      }
+    };
+
+    const CHECKLIST_ITEMS = {
+      common: [
+        { id: `c_id`, text: `شناسنامه اثر (فرم ۹-۱) تکمیل و بخش‌های نامرتبط با زیرمحور حذف شده است` },
+        { id: `c_ai`, text: `جدول شفافیت هوش مصنوعی (به‌ویژه ستون توضیح و تسلط دانش‌آموز) کامل شده است` },
+        { id: `c_flow`, text: `فلوچارت یا شبه‌کد کلی پروژه ترسیم و پیوست شده است` },
+        { id: `c_video`, text: `فیلم ارائه با مدت زمان ۵ تا ۱۵ دقیقه (پیشنهادی ۱۰ دقیقه) ضبط و بررسی شده است` },
+        { id: `c_orig`, text: `اثر اصیل است و هیچ کپی‌برداری عینی از نمونه‌های اینترنتی ندارد` }
+      ],
+      games: [
+        { id: `g_text`, text: `بازی با کدنویسی متنی ساخته شده (بدون استفاده از محیط‌های بلاکی)` },
+        { id: `g_levels`, text: `حداقل ۳ مرحله مجزا با امتیازدهی مستقل (نه صرفاً تغییر رنگ) طراحی شده است` },
+        { id: `g_gdd`, text: `سند طراحی بازی (GDD) آماده و کاملاً منطبق با نسخه نهایی است` },
+        { id: `g_pkg`, text: `فایل فشرده سورس کد، نسخه دقیق موتور بازی‌سازی و فایل اجرایی آماده ارسال است` }
+      ],
+      apps: [
+        { id: `a_text`, text: `برنامه با کدنویسی متنی واقعی (بدون محیط بلاکی یا بدون کد) توسعه یافته است` },
+        { id: `a_run`, text: `فایل قابل نصب و اجرا روی موبایل یا دسکتاپ بدون خطا تست شده است` },
+        { id: `a_sec`, text: `نکات پایه امنیت داده (مانند رمزنگاری اطلاعات حساس کاربر) رعایت شده است` },
+        { id: `a_pkg`, text: `سورس کد کامل فشرده + فایل نصبی آماده ارسال است` }
+      ],
+      web: [
+        { id: `w_db`, text: `وب‌سایت پویاست و حداقل یک جدول پایگاه داده فعال دارد (بدون وردپرس)` },
+        { id: `w_links`, text: `همه صفحات و لینک‌ها بدون خطا کار می‌کنند و راهنمای کاربر موجود است` },
+        { id: `w_sec`, text: `نکات پایه امنیت وب (پیشگیری از SQL Injection و XSS) و سئو پایه رعایت شده است` },
+        { id: `w_pkg`, text: `سورس کد کامل فرانت‌اند/بک‌اند + دیتابیس یا لینک معتبر دسترسی آماده است` }
+      ],
+      cyber: [
+        { id: `cy_threat`, text: `۲ سناریوی تهدید واقع‌گرایانه با آسیب‌پذیری و بردار حمله مشخص طراحی و اجرا شده است` },
+        { id: `cy_def`, text: `اقدامات دفاعی (ACL، WPA2/WPA3 یا IDS) با مقایسه مستند «قبل» و «بعد» اثبات شده است` },
+        { id: `cy_sim`, text: `فایل شبیه‌سازی (.pkt یا .gns3) یا مستندات شبکه واقعی با مجوز و نظارت معلم آماده است` },
+        { id: `cy_ppt`, text: `گزارش پاورپوینت کوتاه (حداکثر ۱۰ اسلاید) و فلوچارت حمله و دفاع پیوست شده است` }
+      ],
+      unplugged: [
+        { id: `u_story`, text: `هر سه بخش (گلدبرگ، بازی رومیزی و بازی دیجیتال) یک داستان مشترک را روایت می‌کنند` },
+        { id: `u_gold`, text: `سازه گلدبرگ با مواد بازیافتی دارای شروع/پایان، شرط و حلقه فیزیکی است (تصاویر پیوست شده)` },
+        { id: `u_board`, text: `بازی رومیزی کاملاً بدون رایانه است، راهنمای قوانین دارد و زیر ۱۵ دقیقه اجرا می‌شود` },
+        { id: `u_dig`, text: `بازی دیجیتال بدون کدنویسی متنی کاملاً تعاملی و قابل‌بازی است (نه صرفاً انیمیشن)` }
+      ]
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `۱) تیمی یک بازی آموزشی جذاب در محیط اسکرچ (Scratch) ساخته و قصد شرکت در «زیرمحور تولید بازی‌های رایانه‌ای» را دارد. آیا مجاز است؟`,
+        options: [
+          { label: `بله، چون بازی خلاقانه است`, correct: false },
+          { label: `خیر، محیط بلاکی در ۳ محور متنی مجاز نیست`, correct: true }
+        ],
+        feedbackOk: `دقیقاً درست است! طبق بند الف-۲ شیوه‌نامه، در سه زیرمحور دارای کدنویسی متنی (بازی، اپلیکیشن و وب‌سایت) استفاده از محیط‌های بلاکی مانند اسکرچ مجاز نیست. اسکرچ می‌تواند در بخش بازی دیجیتال زیرمحور CS Unplugged استفاده شود.`,
+        feedbackErr: `دقت کنید: محیط‌های بلاکی مانند اسکرچ در سه زیرمحور کدنویسی متنی (بازی رایانه‌ای، اپلیکیشن و وب‌سایت) مجاز نیستند؛ این ابزارها فقط در بخش سوم زیرمحور بدون رایانه (CS Unplugged) کاربرد دارند.`
+      },
+      {
+        id: `q2`,
+        question: `۲) دانش‌آموزی یک بازی ۳ مرحله‌ای ساخته که در مراحل ۲ و ۳ فقط رنگ پس‌زمینه عوض می‌شود و سرعت توپ کمی بیشتر می‌شود. نظر داور چیست؟`,
+        options: [
+          { label: `شرط حداقل ۳ مرحله برقرار است`, correct: false },
+          { label: `تغییر رنگ صرف، مرحله مجزا محسوب نمی‌شود`, correct: true }
+        ],
+        feedbackOk: `آفرین! در استاندارد زیرمحور ب-۱ صراحتاً آمده است که بازی باید حداقل ۳ مرحله مجزا با امتیازدهی مستقل داشته باشد و تکرار یک مرحله فقط با تغییر رنگ، مرحله جدید محسوب نمی‌شود.`,
+        feedbackErr: `طبق قوانین زیرمحور بازی‌های رایانه‌ای، تکرار یک مرحله فقط با تغییر رنگ، مرحله جدید محسوب نمی‌شود؛ هر مرحله باید چالش و ساختار مستقل داشته باشد.`
+      },
+      {
+        id: `q3`,
+        question: `۳) تیمی از ChatGPT برای نوشتن بخشی از کد خود کمک گرفته اما در جلسه دفاع نمی‌تواند منطق آن قطعه کد را توضیح دهد. چه اتفاقی می‌افتد؟`,
+        options: [
+          { label: `نمره تسلط فنی و شفافیت AI را از دست می‌دهد`, correct: true },
+          { label: `مشکلی ندارد چون خروجی کار می‌کند`, correct: false }
+        ],
+        feedbackOk: `کاملاً درست! داور مستقیماً بر اساس ستون آخر جدول شفافیت AI سؤال می‌پرسد و توانایی تبیین منطق، اصلاح خروجی هوش مصنوعی و اعمال تغییر لحظه‌ای هرکدام ضریب ۲ (۱۰ امتیاز) دارند.`,
+        feedbackErr: `استفاده از هوش مصنوعی مجاز است، اما دانش‌آموز باید بر منطق کد و اصلاح خروجی آن مسلط باشد؛ در غیر این صورت نمره ردیف‌های ضریب ۲ تسلط فنی و شفافیت AI کسر می‌شود.`
+      },
+      {
+        id: `q4`,
+        question: `۴) در زیرمحور «امنیت سایبری»، تیمی فقط حمله فیشینگ را روی یک شبکه شبیه‌سازی کرده و نشان داده رمزها لو می‌روند، اما دفاعی پیاده نکرده است. حداکثر نمره قابل کسب چیست؟`,
+        options: [
+          { label: `حداکثر ۵۰ امتیاز (بخش دفاع خالی است)`, correct: true },
+          { label: `۱۰۰ امتیاز، چون تهدید کامل شبیه‌سازی شده`, correct: false }
+        ],
+        feedbackOk: `درست است! پروژه امنیت سایبری شامل دو بخش به‌هم‌پیوسته ۵۰ امتیازی است: ۵۰ امتیاز شبیه‌سازی ۲ تهدید و ۵۰ امتیاز طراحی و پیاده‌سازی دفاع با مقایسه مستند قبل و بعد از دفاع.`,
+        feedbackErr: `در زیرمحور امنیت سایبری، بخش تهدید ۵۰ امتیاز و بخش طراحی دفاع و اثبات اثربخشی آن با مقایسه قبل/بعد ۵۰ امتیاز مستقل دارد.`
+      }
+    ];
+
+    let appState = {
+      selectedAxis: `games`,
+      selectedStep: 1,
+      checklistAxis: `games`,
+      checkedItems: {},
+      quizAnswers: {}
+    };
+
+    const SLIDE_IDS = [
+      `slide-1`, `slide-2`, `slide-3`, `slide-4`,
+      `slide-5`, `slide-6`, `slide-7`, `slide-8`
+    ];
+    let currentSlideIdx = 0;
+
+    function toPersianDigits(num) {
+      const digits = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors safely
+        }
+      }
+    }
+
+    function filterAxes(category, btn) {
+      const filterButtons = document.querySelectorAll(`.filter-bar .seg-btn`);
+      filterButtons.forEach(b => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+
+      const wrappers = document.querySelectorAll(`.axis-card-wrapper`);
+      wrappers.forEach(w => {
+        const match = category === `all` || w.dataset.category === category;
+        w.style.display = match ? `` : `none`;
+      });
+    }
+
+    function handleCardKey(event, axisKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectAxis(axisKey);
+      }
+    }
+
+    function selectAxis(axisKey) {
+      const data = AXES_DATA[axisKey];
+      if (!data) return;
+
+      appState.selectedAxis = axisKey;
+
+      const cards = document.querySelectorAll(`.axis-card`);
+      cards.forEach(c => {
+        c.classList.toggle(`is-selected`, c.dataset.axis === axisKey);
+      });
+
+      const spotBtns = document.querySelectorAll(`[data-spot-btn]`);
+      spotBtns.forEach(b => {
+        b.classList.toggle(`active`, b.dataset.spotBtn === axisKey);
+      });
+
+      const container = document.getElementById(`spotlight-content`);
+      if (container) {
+        const implList = data.implementation.map(item => `<li>${item}</li>`).join(``);
+        const delivList = data.deliverables.map(item => `<li>${item}</li>`).join(``);
+
+        container.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h3 style="margin:0;">${data.title}</h3>
+            <span class="chip">${data.badge}</span>
+          </div>
+          <p style="margin:var(--space-sm) 0 var(--space-md); color:var(--on-surface-variant);">${data.summary}</p>
+          <div class="spotlight-grid">
+            <div class="detail-box">
+              <h4 style="margin:0 0 var(--space-sm); font-size:1rem; color:var(--on-surface);">چطور ایده را پیاده‌سازی کنیم؟</h4>
+              <ol class="detail-list">${implList}</ol>
+            </div>
+            <div class="detail-box">
+              <h4 style="margin:0 0 var(--space-sm); font-size:1rem; color:var(--on-surface);">اقلام تحویلی و استانداردهای الزامی</h4>
+              <ul class="detail-list">${delivList}</ul>
+            </div>
+          </div>
+        `;
+      }
+
+      persistState();
+    }
+
+    function selectStep(stepNum) {
+      const data = STEPS_DATA[stepNum];
+      if (!data) return;
+
+      appState.selectedStep = stepNum;
+
+      const stepCards = document.querySelectorAll(`.step-card`);
+      stepCards.forEach(card => {
+        card.classList.toggle(`is-selected`, Number(card.dataset.step) === stepNum);
+      });
+
+      const detailEl = document.getElementById(`step-detail-container`);
+      if (detailEl) {
+        const actionItems = data.actions.map(a => `<li>${a}</li>`).join(``);
+        detailEl.innerHTML = `
+          <div>
+            <span class="chip" style="margin-bottom:var(--space-sm);">گام ${toPersianDigits(stepNum)} از ۵</span>
+            <h3>${data.title}</h3>
+            <p style="margin-bottom:var(--space-md); color:var(--on-surface-variant);">${data.goal}</p>
+            <ul class="detail-list">${actionItems}</ul>
+          </div>
+          <div class="detail-box">
+            <span class="chip accent-orange" style="margin-bottom:var(--space-sm);">${data.exampleLabel}</span>
+            <p style="margin:0; color:var(--on-surface); line-height:1.7;">${data.exampleText}</p>
+          </div>
+        `;
+      }
+
+      persistState();
+    }
+
+    function changeChecklistAxis(axisKey) {
+      appState.checklistAxis = axisKey;
+      renderChecklist();
+      persistState();
+    }
+
+    function toggleChecklistItem(itemId, checked) {
+      appState.checkedItems[itemId] = checked;
+      updateChecklistProgress();
+      persistState();
+    }
+
+    function resetChecklist(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای تأیید بازنشانی دوباره کلیک کنید`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `بازنشانی چک‌لیست`;
+      }
+      const axis = appState.checklistAxis;
+      const items = [...CHECKLIST_ITEMS.common, ...(CHECKLIST_ITEMS[axis] || [])];
+      items.forEach(it => {
+        delete appState.checkedItems[it.id];
+      });
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const selectEl = document.getElementById(`checklist-axis-select`);
+      if (selectEl) selectEl.value = appState.checklistAxis;
+
+      const titleEl = document.getElementById(`checklist-title`);
+      const axisInfo = AXES_DATA[appState.checklistAxis];
+      if (titleEl && axisInfo) {
+        titleEl.textContent = `چک‌لیست تحویل: ${axisInfo.title}`;
+      }
+
+      const container = document.getElementById(`checklist-items-container`);
+      if (!container) return;
+
+      const items = [
+        ...CHECKLIST_ITEMS.common,
+        ...(CHECKLIST_ITEMS[appState.checklistAxis] || [])
+      ];
+
+      container.innerHTML = items.map(item => {
+        const isChecked = Boolean(appState.checkedItems[item.id]);
+        return `
+          <label class="check-row" for="chk-${item.id}">
+            <input type="checkbox" id="chk-${item.id}" ${isChecked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">
+            <span>${item.text}</span>
+          </label>
+        `;
+      }).join(``);
+
+      updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+      const items = [
+        ...CHECKLIST_ITEMS.common,
+        ...(CHECKLIST_ITEMS[appState.checklistAxis] || [])
+      ];
+      const total = items.length;
+      const done = items.filter(it => Boolean(appState.checkedItems[it.id])).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const pctEl = document.getElementById(`checklist-percent`);
+      const barEl = document.getElementById(`checklist-progress-bar`);
+      const msgEl = document.getElementById(`checklist-status-msg`);
+
+      if (pctEl) pctEl.textContent = `${toPersianDigits(pct)}٪`;
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+        barEl.classList.toggle(`complete`, pct === 100);
+      }
+      if (msgEl) {
+        if (pct === 0) {
+          msgEl.textContent = `موارد آماده را علامت بزنید تا وضعیت بسته تحویلی مشخص شود.`;
+        } else if (pct < 100) {
+          msgEl.textContent = `${toPersianDigits(done)} مورد از ${toPersianDigits(total)} مورد آماده است. موارد باقی‌مانده را پیش از ثبت در سامانه تکمیل کنید.`;
+        } else {
+          msgEl.textContent = `عالی! تمام اقلام مشترک و اختصاصی این زیرمحور برای بارگذاری در سامانه آماده است.`;
+        }
+      }
+    }
+
+    function renderQuiz() {
+      const grid = document.getElementById(`quiz-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = QUIZ_DATA.map(q => {
+        const savedChoice = appState.quizAnswers[q.id];
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = `quiz-btn`;
+          if (savedChoice === idx) {
+            cls += opt.correct ? ` selected-correct` : ` selected-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${opt.label}</button>`;
+        }).join(``);
+
+        let fbClass = `quiz-feedback`;
+        let fbText = ``;
+        if (typeof savedChoice === `number` && q.options[savedChoice]) {
+          const isOk = q.options[savedChoice].correct;
+          fbClass += isOk ? ` visible ok` : ` visible err`;
+          fbText = isOk ? q.feedbackOk : q.feedbackErr;
+        }
+
+        return `
+          <article class="tile quiz-card">
+            <div>
+              <h3 style="font-size:1.05rem; margin-bottom:var(--space-md);">${q.question}</h3>
+              <div class="quiz-options">${optionsHtml}</div>
+            </div>
+            <div class="${fbClass}">${fbText}</div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepSlide(delta) {
+      const targetIdx = Math.max(0, Math.min(SLIDE_IDS.length - 1, currentSlideIdx + delta));
+      const targetEl = document.getElementById(SLIDE_IDS[targetIdx]);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+        updateSlideIndicator(targetIdx);
+      }
+    }
+
+    function updateSlideIndicator(idx) {
+      currentSlideIdx = idx;
+      const section = document.getElementById(SLIDE_IDS[idx]);
+      const title = section ? section.dataset.slideTitle : ``;
+      const statusEl = document.getElementById(`slide-status-text`);
+      if (statusEl) {
+        statusEl.textContent = `اسلاید ${toPersianDigits(idx + 1)} از ${toPersianDigits(SLIDE_IDS.length)} · ${title}`;
+      }
+
+      const prevBtn = document.getElementById(`prev-slide-btn`);
+      const nextBtn = document.getElementById(`next-slide-btn`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === SLIDE_IDS.length - 1;
+
+      const navLinks = document.querySelectorAll(`.quick-nav-link`);
+      navLinks.forEach((link, linkIdx) => {
+        link.classList.toggle(`active`, linkIdx === idx);
+      });
+    }
+
+    function initCharts() {
+      if (typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cBlue = styles.getPropertyValue(`--data-1`).trim();
+      const cOrange = styles.getPropertyValue(`--data-2`).trim();
+      const cGreen = styles.getPropertyValue(`--data-3`).trim();
+      const cPurple = styles.getPropertyValue(`--data-4`).trim();
+      const cContext = styles.getPropertyValue(`--data-context`).trim();
+      const cText = styles.getPropertyValue(`--on-surface`).trim();
+      const cMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      Chart.defaults.font.family = `Vazirmatn, Inter, sans-serif`;
+      Chart.defaults.color = cMuted;
+
+      const judgingCanvas = document.getElementById(`judgingChart`);
+      if (judgingCanvas) {
+        new Chart(judgingCanvas, {
+          type: `bar`,
+          data: {
+            labels: [
+              `اجرای صحیح و پایداری (ضریب ۲)`,
+              `کیفیت منطق و الگوریتم (ضریب ۲)`,
+              `تسلط دانش‌آموز و تبیین (ضریب ۲)`,
+              `تغییر لحظه‌ای در دفاع (ضریب ۲)`,
+              `شفافیت و اصلاح AI (ضریب ۲)`,
+              `خلاقیت و نوآوری (ضریب ۲)`,
+              `۸ معیار ضریب ۱ (هرکدام ۵ امتیاز)`
+            ],
+            datasets: [{
+              label: `سهم از ۱۰۰ امتیاز`,
+              data: [10, 10, 10, 10, 10, 10, 40],
+              backgroundColor: [cBlue, cBlue, cOrange, cOrange, cGreen, cPurple, cContext],
+              borderRadius: 6,
+              borderSkipped: false
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                rtl: true,
+                textDirection: `rtl`,
+                callbacks: {
+                  label: ctx => ` ${toPersianDigits(ctx.parsed.x)} امتیاز`
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 45,
+                grid: { color: cGrid },
+                ticks: { callback: val => toPersianDigits(val) }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: cText, font: { weight: `500`, size: 12 } }
+              }
+            }
+          }
+        });
+      }
+
+      const teacherCanvas = document.getElementById(`teacherChart`);
+      if (teacherCanvas) {
+        new Chart(teacherCanvas, {
+          type: `bar`,
+          data: {
+            labels: [
+              `طراحی الگوریتم (تجزیه مسئله)`,
+              `تسلط به زبان یا شبیه‌ساز`,
+              `رفع اشکال و تست علمی`,
+              `کارایی و بهینگی برنامه`,
+              `درک مفاهیم پایه (حلقه/شرط/تابع)`,
+              `خلاقیت و ایده ترکیبی`
+            ],
+            datasets: [{
+              label: `وزن درصدی`,
+              data: [20, 20, 20, 15, 15, 10],
+              backgroundColor: [cBlue, cBlue, cBlue, cGreen, cGreen, cOrange],
+              borderRadius: 6,
+              borderSkipped: false
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                rtl: true,
+                textDirection: `rtl`,
+                callbacks: {
+                  label: ctx => ` ${toPersianDigits(ctx.parsed.x)}٪`
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 25,
+                grid: { color: cGrid },
+                ticks: { callback: val => `${toPersianDigits(val)}٪` }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: cText, font: { weight: `500`, size: 12 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function initObservers() {
+      const revealEls = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const revealObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`in-view`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => revealObs.observe(el));
+
+        const slideObs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.dataset.slideIndex) - 1;
+              if (!Number.isNaN(idx)) updateSlideIndicator(idx);
+            }
+          });
+        }, { threshold: 0.45 });
+
+        SLIDE_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) slideObs.observe(el);
+        });
+      } else {
+        revealEls.forEach(el => el.classList.add(`in-view`));
+      }
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      const tag = document.activeElement ? document.activeElement.tagName : ``;
+      if (tag === `INPUT` || tag === `SELECT` || tag === `TEXTAREA`) return;
+      if (e.key === `PageDown`) {
+        e.preventDefault();
+        stepSlide(1);
+      } else if (e.key === `PageUp`) {
+        e.preventDefault();
+        stepSlide(-1);
+      }
+    });
+
+    window.addEventListener(`DOMContentLoaded`, async function () {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              selectedAxis: saved.selectedAxis || `games`,
+              selectedStep: saved.selectedStep || 1,
+              checklistAxis: saved.checklistAxis || `games`,
+              checkedItems: saved.checkedItems || {},
+              quizAnswers: saved.quizAnswers || {}
+            };
+          }
+        } catch (e) {
+          // Use default state
+        }
+      }
+
+      selectAxis(appState.selectedAxis);
+      selectStep(appState.selectedStep);
+      renderChecklist();
+      renderQuiz();
+      initObservers();
+      updateSlideIndicator(0);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      initCharts();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
